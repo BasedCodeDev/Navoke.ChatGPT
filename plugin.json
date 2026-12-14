@@ -1,7 +1,7 @@
 {
   "id": "navoke.chatgpt",
   "name": "Navoke ChatGPT",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "pluginApiVersion": "1",
   "entrypoint": "dist/index.js",
   "workflows": [
@@ -10,5 +10,5 @@
     "navoke.chatgpt.extension-image-prompt",
     "navoke.chatgpt.extension-image-prompt-transform"
   ],
-  "capabilities": ["filesystem.artifacts", "extension.browser"]
+  "capabilities": ["filesystem.artifacts", "browser"]
 }

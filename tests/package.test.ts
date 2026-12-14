@@ -4,7 +4,7 @@ import type { WorkflowDefinition } from "../src/sdkTypes";
 
 it("loads the ChatGPT workflow package with prompt, image transform, and image sequence workflows", () => {
   const plugin = require("../plugin.json");
-  const definitions = require("../" + plugin.entrypoint).createWorkflows({ schema: { z }, extension: { browser: {} }, files: {} });
+  const definitions = require("../" + plugin.entrypoint).createWorkflows({ schema: { z }, browser: {}, files: {} });
   const registrations: { definition: WorkflowDefinition }[] = definitions.map((definition: WorkflowDefinition) => ({ definition }));
   expect(definitions.map((workflow: WorkflowDefinition) => workflow.manifest.id)).toEqual(plugin.workflows);
   expect(plugin.version).toBe(require("../package.json").version);
