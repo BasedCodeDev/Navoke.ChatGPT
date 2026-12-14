@@ -33,7 +33,6 @@ it("loads the ChatGPT workflow package with prompt, image transform, and image s
       subjectImages: ["C:\\tmp\\subject.png"],
       masterPrompt: "Respond with READY.",
       subjectInstruction: "",
-      extensionTab: { mode: "existing", clientId: "client-1" }
     }).success
   ).toBe(true);
   expect(sequenceWorkflow.inputSchema.safeParse({ sourceImages: [], prompts: ["Back"] }).success).toBe(false);
@@ -44,14 +43,12 @@ it("loads the ChatGPT workflow package with prompt, image transform, and image s
       sourceImages: ["C:\\tmp\\one.png"],
       prompts: ["  Back view  ", "Side view"],
       masterPrompt: "",
-      extensionTab: { mode: "existing", clientId: "client-1" }
     }).success
   ).toBe(true);
   expect(promptWorkflow.inputSchema.safeParse({ prompt: "" }).success).toBe(false);
   expect(
     promptWorkflow.inputSchema.safeParse({
       prompt: "Generate a small brass key on a white background.",
-      extensionTab: { mode: "existing", clientId: "client-1" }
     }).success
   ).toBe(true);
   expect(imagePromptWorkflow.inputSchema.safeParse({ image: "", prompt: "Remove the background." }).success).toBe(false);
@@ -60,7 +57,6 @@ it("loads the ChatGPT workflow package with prompt, image transform, and image s
     imagePromptWorkflow.inputSchema.safeParse({
       image: "C:\\tmp\\source.png",
       prompt: "Remove the background.",
-      extensionTab: { mode: "existing", clientId: "client-1" }
     }).success
   ).toBe(true);
 });

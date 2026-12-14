@@ -33,7 +33,6 @@ async function main() {
     const page = await app.firstWindow();
     await page.evaluate(async dir => {
       await window.navoke.dismissFirstRunAgentSetup();
-      await window.navoke.dismissFirstRunBrowserExtensionSetup();
       await window.navoke.openProject(dir);
     }, project);
     await page.reload();

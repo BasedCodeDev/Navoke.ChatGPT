@@ -1,6 +1,6 @@
 # Navoke ChatGPT
 
-Navoke workflow plugin `navoke.chatgpt` for plugin API 1. Version 0.2.0 requires a Navoke desktop build with the manual tab SDK for browser use. Install the app update first. Existing IDs, image fields and manifest filenames remain stable. Legacy tab routing and selectors are ignored. Finish old runs before upgrading because recovery requires the original plugin version.
+Navoke workflow plugin `navoke.chatgpt` for plugin API 1. Version 0.2.0 requires a Navoke desktop build with the manual tab SDK for browser use. Install the app update first. Image fields, historical workflow IDs and manifest filenames are retained for saved projects and external integrations. Finish old runs before upgrading because recovery requires the original plugin version.
 
 ## Choose a generation method
 

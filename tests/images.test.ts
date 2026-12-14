@@ -26,7 +26,7 @@ const inputs = () => [
 ];
 const run = async (index: number, mode = "manual") => {
   const workflow = workflows[index];
-  const input = workflow.inputSchema.parse({ ...inputs()[index], extensionTab: { mode: "any" }, selectors: {}, mode });
+  const input = workflow.inputSchema.parse({ ...inputs()[index], mode });
   return workflow.outputSchema.parse(await workflow.run(input, ctx)) as any;
 };
 
