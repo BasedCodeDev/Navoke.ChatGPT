@@ -4,13 +4,14 @@ import type { WorkflowDefinition } from "../src/sdkTypes";
 
 it("loads the ChatGPT workflow package with prompt, image transform, and image sequence workflows", () => {
   const plugin = require("../plugin.json");
-  const definitions = require("../" + plugin.entrypoint).createWorkflows({ schema: { z }, extension: { browser: {} }, files: {} });
+  const definitions = require("../" + plugin.entrypoint).createWorkflows({ schema: { z }, browser: {}, files: {} });
   const registrations: { definition: WorkflowDefinition }[] = definitions.map((definition: WorkflowDefinition) => ({ definition }));
   expect(definitions.map((workflow: WorkflowDefinition) => workflow.manifest.id)).toEqual(plugin.workflows);
+  for (const workflow of definitions) expect(workflow.manifest.version).toBe(plugin.version);
   expect(plugin.version).toBe(require("../package.json").version);
   expect(plugin).toMatchObject({
     id: "navoke.chatgpt",
-    pluginApiVersion: "1"
+    pluginApiVersion: "2"
   });
   expect(registrations.map((registration) => registration.definition.manifest.id)).toEqual([
     "navoke.chatgpt.extension-image-transform",
@@ -33,7 +34,6 @@ it("loads the ChatGPT workflow package with prompt, image transform, and image s
       subjectImages: ["C:\\tmp\\subject.png"],
       masterPrompt: "Respond with READY.",
       subjectInstruction: "",
-      extensionTab: { mode: "existing", clientId: "client-1" }
     }).success
   ).toBe(true);
   expect(sequenceWorkflow.inputSchema.safeParse({ sourceImages: [], prompts: ["Back"] }).success).toBe(false);
@@ -44,14 +44,12 @@ it("loads the ChatGPT workflow package with prompt, image transform, and image s
       sourceImages: ["C:\\tmp\\one.png"],
       prompts: ["  Back view  ", "Side view"],
       masterPrompt: "",
-      extensionTab: { mode: "existing", clientId: "client-1" }
     }).success
   ).toBe(true);
   expect(promptWorkflow.inputSchema.safeParse({ prompt: "" }).success).toBe(false);
   expect(
     promptWorkflow.inputSchema.safeParse({
       prompt: "Generate a small brass key on a white background.",
-      extensionTab: { mode: "existing", clientId: "client-1" }
     }).success
   ).toBe(true);
   expect(imagePromptWorkflow.inputSchema.safeParse({ image: "", prompt: "Remove the background." }).success).toBe(false);
@@ -60,7 +58,6 @@ it("loads the ChatGPT workflow package with prompt, image transform, and image s
     imagePromptWorkflow.inputSchema.safeParse({
       image: "C:\\tmp\\source.png",
       prompt: "Remove the background.",
-      extensionTab: { mode: "existing", clientId: "client-1" }
     }).success
   ).toBe(true);
 });
