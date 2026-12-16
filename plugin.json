@@ -1,7 +1,7 @@
 {
   "id": "navoke.chatgpt",
   "name": "Navoke ChatGPT",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "pluginApiVersion": "2",
   "entrypoint": "dist/index.js",
   "workflows": [
@@ -10,5 +10,11 @@
     "navoke.chatgpt.extension-image-prompt",
     "navoke.chatgpt.extension-image-prompt-transform"
   ],
+  "agentInstructions": {
+    "navoke.chatgpt.extension-image-transform": "skills/image-transform.md",
+    "navoke.chatgpt.extension-image-sequence": "skills/image-sequence.md",
+    "navoke.chatgpt.extension-image-prompt": "skills/image-prompt.md",
+    "navoke.chatgpt.extension-image-prompt-transform": "skills/image-prompt-transform.md"
+  },
   "capabilities": ["filesystem.artifacts", "browser"]
 }

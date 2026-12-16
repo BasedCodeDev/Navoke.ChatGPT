@@ -17,7 +17,7 @@ async function main() {
   const plugin = path.join(root, "plugin");
   fs.mkdirSync(project);
   fs.mkdirSync(plugin);
-  for (const name of ["dist", "plugin.json"]) {
+  for (const name of ["dist", "plugin.json", "skills"]) {
     fs.cpSync(path.join(__dirname, "..", name), path.join(plugin, name), { recursive: true });
   }
   const input = path.join(root, "input.json");
@@ -45,6 +45,17 @@ async function main() {
       dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] });
     }, image);
     cli("plugin-install", plugin);
+    const manifest = require("../plugin.json");
+    const available = cli("workflows").workflows;
+    for (const id of manifest.workflows) {
+      const guide = fs.readFileSync(path.join(plugin, manifest.agentInstructions[id]), "utf8");
+      const summary = guide.split(/\r?\n/).find(line => line.trim() && !line.startsWith("#"));
+      const listed = available.find(entry => entry.manifest.id === id);
+      assert.deepEqual(listed.agentInstructions, { summary });
+      const detail = cli("workflow", id).workflow;
+      assert.equal(detail.plugin.version, manifest.version);
+      assert.deepEqual(detail.agentInstructions, { summary, markdown: guide });
+    }
     const workflows = require("../plugin.json").workflows;
     const inputs = [
       { referenceImages: [image], subjectImages: [image, image], masterPrompt: "Set style", subjectInstruction: "Transform" },

@@ -13,10 +13,12 @@ Run `node tests/integrated.cjs /path/to/built/Navoke /path/to/fixture.png` after
 
 ## Workflows
 
-- `navoke.chatgpt.extension-image-transform`
-- `navoke.chatgpt.extension-image-sequence`
-- `navoke.chatgpt.extension-image-prompt`
-- `navoke.chatgpt.extension-image-prompt-transform`
+Use `navoke workflows` to choose a workflow and `navoke workflow <workflowId>` to read its installed guide before preparing inputs.
+
+- [`navoke.chatgpt.extension-image-transform`](skills/image-transform.md)
+- [`navoke.chatgpt.extension-image-sequence`](skills/image-sequence.md)
+- [`navoke.chatgpt.extension-image-prompt`](skills/image-prompt.md)
+- [`navoke.chatgpt.extension-image-prompt-transform`](skills/image-prompt-transform.md)
 
 ## Install
 
